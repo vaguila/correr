@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFD9CF">
+<title>Te esperan para correr</title>
+<!-- Lo que enseña WhatsApp debajo del enlace. -->
+<meta property="og:title" content="Te esperan para correr">
+<meta property="og:description" content="Instala la app y entra en el club.">
+<meta property="og:image" content="https://vaguila.github.io/correr/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: Titular; src: url(FunnelDisplay_800ExtraBold.ttf); font-display: swap }
+@font-face { font-family: Texto; src: url(FunnelSans_500Medium.ttf); font-weight: 500; font-display: swap }
+@font-face { font-family: Texto; src: url(FunnelSans_700Bold.ttf); font-weight: 700; font-display: swap }
+* { box-sizing: border-box; margin: 0 }
+html { background: #0A4A52 }
+body { font: 500 18px/1.4 Texto, system-ui, sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column }
+header { position: relative; background: #FFD9CF; color: #06333A; height: 44vh; min-height: 320px; overflow: hidden }
+h1 { font: 800 clamp(42px, 12vw, 76px)/1.02 Titular, system-ui, sans-serif; letter-spacing: -.03em; padding: 36px 26px 0; max-width: 11ch; position: relative }
+header svg { position: absolute; inset: auto 0 -1px; width: 100%; height: 62% }
+.sol { position: absolute; right: 7%; top: 35%; width: 96px; height: 96px; border-radius: 50%; background: #FFD166 }
+main { padding: 10px 26px 40px; display: grid; gap: 26px; width: 100%; max-width: 560px; margin: 0 auto }
+a.boton { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 19px; padding: 20px; color: #06333A; background: #FF5D73; border-radius: 34px 28px 36px 26px }
+a.boton.claro { background: #FFD166 }
+a.boton:active { opacity: .85 }
+a:focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+.paso { display: grid; gap: 12px }
+h2 { font: 800 26px/1.1 Titular, system-ui, sans-serif; letter-spacing: -.02em }
+.nota { font-size: 15px; color: #CDE9E5 }
+[hidden] { display: none !important }
+</style>
+</head>
+<body>
+<header>
+  <div class="sol"></div>
+  <svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#F6A9A6" d="M0 40C60 0 110 20 160 52S290 84 400 30V220H0Z"/>
+    <path fill="#86D3C8" d="M0 96C70 130 130 60 200 66S320 128 400 84V220H0Z"/>
+    <path fill="#3FA5A5" d="M0 140C60 110 120 128 190 156S330 150 400 122V220H0Z"/>
+    <path fill="#0A4A52" d="M0 190C80 214 140 160 210 164S330 206 400 182V220H0Z"/>
+  </svg>
+  <h1 id="titulo">Te esperan en un club</h1>
+</header>
+<main>
+  <p id="iphone" hidden>De momento la app es solo para móviles Android. Abre este enlace en uno.</p>
+  <section class="paso">
+    <h2 id="primero">1. Instala la app</h2>
+    <a class="boton" id="bajar" href="https://github.com/vaguila/correr/releases/latest/download/running.apk">Descargar para Android</a>
+    <p class="nota">Al abrir el archivo, Android avisa de que no viene de una tienda y pide permiso para instalarlo. Es una versión de prueba: instálala solo si conoces a quien te ha enviado el enlace.</p>
+  </section>
+  <section class="paso" id="entrar">
+    <h2>2. Entra en el club</h2>
+    <a class="boton claro" id="abrir" href="#">Ya la tengo: entrar</a>
+    <p class="nota">Cuando la tengas instalada, vuelve aquí y pulsa el botón.</p>
+  </section>
+</main>
+<script>
+// El código va detrás de la almohadilla: el navegador no se lo envía a quien aloja la página.
+const codigo = (/^#([0-9a-f]{20})$/i.exec(location.hash) || [])[1];
+const android = /android/i.test(navigator.userAgent);
+document.getElementById('iphone').hidden = android;
+if (codigo) document.getElementById('abrir').href = 'intent://unirse/' + codigo.toLowerCase() + '#Intent;scheme=runninghandicap;package=com.runninghandicap.app;end';
+else {
+  document.getElementById('entrar').hidden = true;
+  document.getElementById('primero').textContent = 'Instala la app';
+  document.getElementById('titulo').textContent = 'Corre con tu gente';
+}
+</script>
+</body>
+</html>
