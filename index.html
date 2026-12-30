@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFD9CF">
-<title>Te esperan para correr</title>
+<title>Kowave: te esperan para correr</title>
 <!-- Lo que enseña WhatsApp debajo del enlace. -->
-<meta property="og:title" content="Te esperan para correr">
-<meta property="og:description" content="Instala la app y entra en el club.">
+<meta property="og:title" content="Kowave: te esperan para correr">
+<meta property="og:description" content="Instala Kowave y entra en el club.">
 <meta property="og:image" content="https://vaguila.github.io/correr/icon.png">
 <link rel="icon" href="icon.png">
 <style>
@@ -45,9 +45,9 @@ h2 { font: 800 26px/1.1 Titular, system-ui, sans-serif; letter-spacing: -.02em }
   <h1 id="titulo">Te esperan en un club</h1>
 </header>
 <main>
-  <p id="iphone" hidden>De momento la app es solo para móviles Android. Abre este enlace en uno.</p>
+  <p id="iphone" hidden>De momento Kowave es solo para móviles Android. Abre este enlace en uno.</p>
   <section class="paso">
-    <h2 id="primero">1. Instala la app</h2>
+    <h2 id="primero">1. Instala Kowave</h2>
     <a class="boton" id="bajar" href="https://github.com/vaguila/correr/releases/latest/download/running.apk">Descargar para Android</a>
     <p class="nota">Al abrir el archivo, Android avisa de que no viene de una tienda y pide permiso para instalarlo. Es una versión de prueba: instálala solo si conoces a quien te ha enviado el enlace.</p>
   </section>
@@ -65,7 +65,7 @@ document.getElementById('iphone').hidden = android;
 if (codigo) document.getElementById('abrir').href = 'intent://unirse/' + codigo.toLowerCase() + '#Intent;scheme=runninghandicap;package=com.runninghandicap.app;end';
 else {
   document.getElementById('entrar').hidden = true;
-  document.getElementById('primero').textContent = 'Instala la app';
+  document.getElementById('primero').textContent = 'Instala Kowave';
   document.getElementById('titulo').textContent = 'Corre con tu gente';
 }
 </script>

@@ -1,4 +1,4 @@
-# Correr (versión de prueba)
+# Kowave (versión de prueba)
 
 Página para instalar la app en móviles Android y entrar en un club con una invitación.
 
