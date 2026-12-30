@@ -18,9 +18,10 @@
 * { box-sizing: border-box; margin: 0 }
 html { background: #0A4A52 }
 body { font: 500 18px/1.4 Texto, system-ui, sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column }
-header { position: relative; background: #FFD9CF; color: #06333A; height: 44vh; min-height: 320px; overflow: hidden }
-h1 { font: 800 clamp(42px, 12vw, 76px)/1.02 Titular, system-ui, sans-serif; letter-spacing: -.03em; padding: 36px 26px 0; max-width: 11ch; position: relative }
+header { position: relative; background: #FFD9CF; color: #06333A; height: 50vh; min-height: 420px; overflow: hidden }
+h1 { font: 800 clamp(42px, 12vw, 76px)/1.02 Titular, system-ui, sans-serif; letter-spacing: -.03em; padding: 14px 26px 0; max-width: 11ch; position: relative }
 header svg { position: absolute; inset: auto 0 -1px; width: 100%; height: 62% }
+.logo { position: relative; display: block; margin: 26px 0 0 24px }
 .sol { position: absolute; right: 7%; top: 35%; width: 96px; height: 96px; border-radius: 50%; background: #FFD166 }
 main { padding: 10px 26px 40px; display: grid; gap: 26px; width: 100%; max-width: 560px; margin: 0 auto }
 a.boton { display: block; text-align: center; text-decoration: none; font-weight: 700; font-size: 19px; padding: 20px; color: #06333A; background: #FF5D73; border-radius: 34px 28px 36px 26px }
@@ -42,6 +43,7 @@ h2 { font: 800 26px/1.1 Titular, system-ui, sans-serif; letter-spacing: -.02em }
     <path fill="#3FA5A5" d="M0 140C60 110 120 128 190 156S330 150 400 122V220H0Z"/>
     <path fill="#0A4A52" d="M0 190C80 214 140 160 210 164S330 206 400 182V220H0Z"/>
   </svg>
+  <img class="logo" src="logo.png" alt="Kowave" width="108" height="108">
   <h1 id="titulo">Te esperan en un club</h1>
 </header>
 <main>
