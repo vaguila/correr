@@ -1,6 +1,7 @@
 @font-face { font-family: Titular; src: url(../FunnelDisplay_800ExtraBold.ttf); font-display: swap }
 @font-face { font-family: Texto; src: url(../FunnelSans_500Medium.ttf); font-weight: 500; font-display: swap }
 @font-face { font-family: Texto; src: url(../FunnelSans_700Bold.ttf); font-weight: 700; font-display: swap }
+@font-face { font-family: Cromo; src: url(Kanit_900Black_Italic.ttf); font-display: swap }
 :root { --tinta: #06333A; --suave: #3F666A; --acento: #17797F; --espuma: #EDF6F1; --carta: #fff; --hondo: #0A4A52; --sol: #FFD166; --coral: #FF5D73; --tierra: #CDE8DC; --peligro: #B3203A; --rosa: #FBE4E1; --piedra: 30px 26px 32px 24px; color-scheme: light }
 * { box-sizing: border-box; margin: 0 }
 [hidden] { display: none !important }
@@ -71,6 +72,17 @@ li > small { display: block } li .cita { margin: 8px 0 } details > .tabla { padd
 .tabla { overflow-x: auto } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums } th, td { text-align: right; padding: 8px 10px; border-top: 1px solid var(--tierra); white-space: nowrap } th:first-child, td:first-child { text-align: left } thead th { border: 0; font-size: 14px; color: var(--suave) }
 summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center }
 meter { width: 100%; height: 14px }
+
+/* Las tarjetas de las medallas, como en la app. */
+.album { display: grid; gap: 18px 14px; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); margin-top: 14px }
+.album a { color: inherit; text-decoration: none; display: grid; gap: 5px; align-content: start; text-align: center; font-size: 15px; line-height: 1.2 }
+.album a:hover strong { text-decoration: underline }
+.tarjeta { display: block; position: relative; container-type: inline-size; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 13% / 8.7%; background: var(--tierra) }
+.tarjeta img { width: 100%; height: 100%; object-fit: cover; display: block }
+.titulo { position: absolute; inset: 6.5cqw 0 auto; display: grid; justify-items: center; transform: rotate(-9deg); font-family: Cromo, sans-serif; line-height: 1.02; color: var(--tinta); white-space: nowrap }
+.titulo.claro { color: #fff; text-shadow: 0 .6cqw 2cqw rgb(3 20 32 / .55) }
+.titulo::after { content: ''; width: 52cqw; height: 2.2cqw; margin-top: 1cqw; border-radius: 9px; background: #FF8A1F }
+.muestra > div { flex: 1; max-width: 210px; display: grid; gap: 6px; text-align: center }
 
 dialog { margin: auto; border: 0; border-radius: 34px 30px 36px 28px; padding: 26px; width: min(500px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; color: var(--tinta); background: var(--carta) }
 dialog::backdrop { background: #06333ab3 } dialog form { display: grid; gap: 18px } .pie { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap }
