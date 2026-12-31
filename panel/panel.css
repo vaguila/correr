@@ -1,0 +1,82 @@
+@font-face { font-family: Titular; src: url(../FunnelDisplay_800ExtraBold.ttf); font-display: swap }
+@font-face { font-family: Texto; src: url(../FunnelSans_500Medium.ttf); font-weight: 500; font-display: swap }
+@font-face { font-family: Texto; src: url(../FunnelSans_700Bold.ttf); font-weight: 700; font-display: swap }
+:root { --tinta: #06333A; --suave: #3F666A; --acento: #17797F; --espuma: #EDF6F1; --carta: #fff; --hondo: #0A4A52; --sol: #FFD166; --coral: #FF5D73; --tierra: #CDE8DC; --peligro: #B3203A; --rosa: #FBE4E1; --piedra: 30px 26px 32px 24px; color-scheme: light }
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html { background: var(--espuma) }
+body { font: 500 17px/1.45 Texto, system-ui, sans-serif; color: var(--tinta) }
+h1, h2, h3, .cifra { font-family: Titular, system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1.08; text-wrap: balance }
+h1 { font-size: clamp(32px, 6vw, 46px) } h2 { font-size: 25px } h3 { font-size: 20px }
+small, .suave { color: var(--suave) } small { font-size: 14px }
+button, input, select, textarea { font: inherit; color: inherit }
+button { cursor: pointer; border: 0 }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px }
+a { color: var(--acento) }
+
+.arriba { background: var(--hondo); color: #fff; padding: 14px 20px 0; position: relative }
+.arriba .fila { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; gap: 14px }
+.arriba img { width: 52px; height: 52px; object-fit: contain }
+.arriba strong { font: 800 23px Titular, sans-serif; flex: 1 }
+.arriba .salir { background: none; color: #CDE9E5; min-height: 44px; padding: 0 6px }
+nav { max-width: 1080px; margin: 8px auto 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none }
+nav a { color: #CDE9E5; text-decoration: none; font-weight: 700; padding: 12px 16px 16px; white-space: nowrap; border-radius: 22px 18px 0 0 }
+nav a[aria-current] { background: var(--espuma); color: var(--tinta) }
+nav b { background: var(--coral); color: var(--tinta); border-radius: 12px; padding: 1px 8px; font-size: 14px; margin-left: 7px }
+main { max-width: 1080px; margin: 0 auto; padding: 30px 20px 80px; display: grid; gap: 28px }
+main > *, .carta > * { min-width: 0 }
+
+.carta { background: var(--carta); border-radius: var(--piedra); padding: 20px 22px; display: grid; gap: 14px; align-content: start }
+.fila { display: flex; align-items: center; gap: 14px; flex-wrap: wrap }
+.crece { flex: 1; min-width: 0 }
+.rejilla { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) }
+.boton { min-height: 48px; padding: 10px 20px; font-weight: 700; background: var(--tierra); border-radius: 22px 18px 24px 17px }
+.boton:hover { filter: brightness(.96) } .boton:active { transform: scale(.98) }
+.boton.fuerte { background: var(--hondo); color: #fff } .boton.peligro { background: var(--peligro); color: #fff } .boton.sol { background: var(--sol) }
+.boton:disabled { opacity: .5; cursor: default }
+.marca { font-size: 14px; font-weight: 700; padding: 3px 11px; border-radius: 12px; background: var(--tierra); white-space: nowrap }
+.marca.mal { background: var(--rosa); color: var(--peligro) } .marca.ojo { background: var(--sol) }
+.cita { background: var(--espuma); border-radius: 18px; padding: 12px 16px; white-space: pre-wrap; overflow-wrap: anywhere }
+.foto { max-width: 260px; max-height: 260px; border-radius: 20px; display: block }
+.tapada { filter: blur(22px) } .marco { overflow: hidden; border-radius: 20px; width: fit-content; position: relative; padding: 0; background: var(--tierra) }
+.marco { min-width: 200px; min-height: 120px }
+.marco span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; text-align: center; padding: 10px; color: #fff; text-shadow: 0 1px 6px #000 }
+.cara { width: 50px; height: 50px; border-radius: 26px 22px 27px 21px; object-fit: cover; background: var(--tierra); display: grid; place-items: center; font: 800 21px Titular, sans-serif; flex: none }
+.cara.grande { width: 92px; height: 92px; font-size: 38px; border-radius: 46px 40px 48px 38px }
+
+input, select, textarea { width: 100%; min-height: 50px; padding: 12px 16px; border: 2px solid var(--tierra); border-radius: 18px; background: #fff }
+textarea { min-height: 96px; resize: vertical }
+label { display: grid; gap: 6px; font-weight: 700 } label.casilla { display: flex; align-items: center; gap: 12px; font-weight: 500; min-height: 44px }
+label.casilla input { width: 22px; height: 22px; min-height: 0; accent-color: var(--hondo) }
+.opciones { display: flex; flex-wrap: wrap; gap: 8px }
+.opciones button { min-height: 46px; padding: 8px 17px; border-radius: 20px 17px 21px 16px; background: var(--carta); font-weight: 700; color: var(--suave) }
+.carta .opciones button { background: var(--espuma) }
+.opciones button[aria-pressed=true] { background: var(--hondo) !important; color: #fff }
+
+.persona { display: flex; align-items: center; gap: 14px; padding: 12px 6px; text-decoration: none; color: inherit; border-top: 1px solid var(--tierra) }
+.persona:first-child { border-top: 0 } .persona:hover strong { text-decoration: underline }
+.persona strong, .persona small { display: block; overflow: hidden; text-overflow: ellipsis }
+ul { list-style: none; padding: 0; display: grid } li { padding: 10px 0; border-top: 1px solid var(--tierra) } li:first-child { border-top: 0 }
+li > small { display: block } li .cita { margin: 8px 0 } details > .tabla { padding-top: 8px }
+
+/* La cifra grande y lo que la explica. */
+.cifras { display: grid; gap: 26px 34px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding: 4px 6px }
+.cifra { font-size: 46px } .cifras p { font-weight: 700 }
+.grafico { display: grid; gap: 10px } .grafico header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px }
+.barras { display: flex; align-items: flex-end; gap: 2px; height: 132px; border-bottom: 1px solid var(--tierra) }
+.barras button { flex: 1; height: 100%; background: none; display: flex; align-items: flex-end; justify-content: center; padding: 0 }
+.barras svg { width: 100%; max-width: 24px; height: 100%; display: block; overflow: visible }
+.barras rect, .barras path { fill: var(--acento) } .barras button:hover path, .barras button:focus path { fill: var(--hondo) }
+.eje { display: flex; justify-content: space-between; font-size: 13px; color: var(--suave) }
+.tabla { overflow-x: auto } table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums } th, td { text-align: right; padding: 8px 10px; border-top: 1px solid var(--tierra); white-space: nowrap } th:first-child, td:first-child { text-align: left } thead th { border: 0; font-size: 14px; color: var(--suave) }
+summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center }
+meter { width: 100%; height: 14px }
+
+dialog { margin: auto; border: 0; border-radius: 34px 30px 36px 28px; padding: 26px; width: min(500px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; color: var(--tinta); background: var(--carta) }
+dialog::backdrop { background: #06333ab3 } dialog form { display: grid; gap: 18px } .pie { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap }
+.error { color: var(--peligro); font-weight: 700 }
+#hecho { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 14px 22px; border-radius: 22px; font-weight: 700; max-width: calc(100vw - 32px) }
+
+.puerta { min-height: 100vh; background: var(--hondo); color: #fff; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 30px; text-align: center }
+.puerta img { width: 190px } .puerta .boton { background: #fff; color: var(--tinta); min-height: 58px; padding: 0 34px; border-radius: 30px } .puerta p { max-width: 34ch; color: #CDE9E5 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
