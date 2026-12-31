@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFD9CF">
-<title>Kowave: te esperan para correr</title>
+<title>Kowave: corre con tu gente</title>
 <!-- Lo que enseña WhatsApp debajo del enlace. -->
-<meta property="og:title" content="Kowave: te esperan para correr">
-<meta property="og:description" content="Instala Kowave y entra en el club.">
+<meta property="og:title" content="Kowave: corre con tu gente">
+<meta property="og:description" content="Corre, anda o ve en bici, y compártelo con quien quieras. Gratis.">
 <meta property="og:image" content="https://vaguila.github.io/correr/icon.png">
 <link rel="icon" href="icon.png">
 <style>
@@ -47,16 +47,17 @@ h2 { font: 800 26px/1.1 Titular, system-ui, sans-serif; letter-spacing: -.02em }
   <h1 id="titulo">Te esperan en un club</h1>
 </header>
 <main>
+  <p id="solo" hidden>Graba tus salidas con el GPS, mira cómo mejoras y compártelas con quien quieras. Es gratis, y no hace falta estar en ningún club.</p>
   <p id="iphone" hidden>De momento Kowave es solo para móviles Android. Abre este enlace en uno.</p>
   <section class="paso">
     <h2 id="primero">1. Instala Kowave</h2>
     <a class="boton" id="bajar" href="https://github.com/vaguila/correr/releases/latest/download/running.apk">Descargar para Android</a>
-    <p class="nota">Al abrir el archivo, Android avisa de que no viene de una tienda y pide permiso para instalarlo. Es una versión de prueba: instálala solo si conoces a quien te ha enviado el enlace.</p>
+    <p class="nota" id="aviso">Al abrir el archivo, Android avisa de que no viene de una tienda y pide permiso para instalarlo. Es una versión de prueba: instálala solo si conoces a quien te ha enviado el enlace.</p>
   </section>
   <section class="paso" id="entrar">
-    <h2>2. Entra en el club</h2>
+    <h2 id="segundo">2. Entra en el club</h2>
     <a class="boton claro" id="abrir" href="#">Ya la tengo: entrar</a>
-    <p class="nota">Cuando la tengas instalada, vuelve aquí y pulsa el botón.</p>
+    <p class="nota" id="vuelve">Cuando la tengas instalada, vuelve aquí y pulsa el botón.</p>
   </section>
 </main>
 <script>
@@ -67,8 +68,26 @@ document.getElementById('iphone').hidden = android;
 if (codigo) document.getElementById('abrir').href = 'intent://unirse/' + codigo.toLowerCase() + '#Intent;scheme=runninghandicap;package=com.runninghandicap.app;end';
 else {
   document.getElementById('entrar').hidden = true;
+  document.getElementById('solo').hidden = false;
   document.getElementById('primero').textContent = 'Instala Kowave';
   document.getElementById('titulo').textContent = 'Corre con tu gente';
+}
+// La página está en español; a quien tenga el móvil en otro idioma, en inglés, como la app.
+if (!/^(es|ca|gl|eu)\b/i.test(navigator.language)) {
+  const ingles = {
+    titulo: codigo ? 'A club is waiting for you' : 'Run with your people',
+    solo: "Record your outings with GPS, see how you improve and share them with whoever you like. It's free, and you don't need to be in a club.",
+    iphone: 'For now Kowave is only for Android phones. Open this link on one.',
+    primero: codigo ? '1. Install Kowave' : 'Install Kowave',
+    bajar: 'Download for Android',
+    aviso: "When you open the file, Android warns you that it doesn't come from a store and asks for permission to install it. It's a trial version: only install it if you know who sent you the link.",
+    segundo: '2. Join the club',
+    abrir: "I've got it: join",
+    vuelve: "Once it's installed, come back here and press the button.",
+  };
+  document.documentElement.lang = 'en';
+  document.title = 'Kowave: run with your people';
+  for (const id in ingles) document.getElementById(id).textContent = ingles[id];
 }
 </script>
 </body>
