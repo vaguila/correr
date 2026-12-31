@@ -51,6 +51,7 @@ h2 { font: 800 26px/1.1 Titular, system-ui, sans-serif; letter-spacing: -.02em }
   <p id="iphone" hidden>De momento Kowave es solo para móviles Android. Abre este enlace en uno.</p>
   <section class="paso">
     <h2 id="primero">1. Instala Kowave</h2>
+    <p id="pronto">Muy pronto podrás descargarla aquí, para Android. Guarda este enlace.</p>
     <a class="boton" id="bajar" href="https://github.com/vaguila/correr/releases/latest/download/running.apk">Descargar para Android</a>
     <p class="nota" id="aviso">Al abrir el archivo, Android avisa de que no viene de una tienda y pide permiso para instalarlo. Es una versión de prueba: instálala solo si conoces a quien te ha enviado el enlace.</p>
   </section>
@@ -63,13 +64,17 @@ h2 { font: 800 26px/1.1 Titular, system-ui, sans-serif; letter-spacing: -.02em }
 <script>
 // El código va detrás de la almohadilla: el navegador no se lo envía a quien aloja la página.
 const codigo = (/^#([0-9a-f]{20})$/i.exec(location.hash) || [])[1];
+// Ponerlo en true al subir running.apk a una versión de este repositorio.
+const descarga = false;
+for (const id of ['bajar', 'aviso']) document.getElementById(id).hidden = !descarga;
+document.getElementById('pronto').hidden = descarga;
 const android = /android/i.test(navigator.userAgent);
 document.getElementById('iphone').hidden = android;
 if (codigo) document.getElementById('abrir').href = 'intent://unirse/' + codigo.toLowerCase() + '#Intent;scheme=runninghandicap;package=com.runninghandicap.app;end';
 else {
   document.getElementById('entrar').hidden = true;
   document.getElementById('solo').hidden = false;
-  document.getElementById('primero').textContent = 'Instala Kowave';
+  document.getElementById('primero').textContent = descarga ? 'Instala Kowave' : 'Muy pronto';
   document.getElementById('titulo').textContent = 'Corre con tu gente';
 }
 // La página está en español; a quien tenga el móvil en otro idioma, en inglés, como la app.
@@ -78,7 +83,8 @@ if (!/^(es|ca|gl|eu)\b/i.test(navigator.language)) {
     titulo: codigo ? 'A club is waiting for you' : 'Run with your people',
     solo: "Record your outings with GPS, see how you improve and share them with whoever you like. It's free, and you don't need to be in a club.",
     iphone: 'For now Kowave is only for Android phones. Open this link on one.',
-    primero: codigo ? '1. Install Kowave' : 'Install Kowave',
+    primero: codigo ? '1. Install Kowave' : descarga ? 'Install Kowave' : 'Coming soon',
+    pronto: "You'll be able to download it here very soon, for Android. Keep this link.",
     bajar: 'Download for Android',
     aviso: "When you open the file, Android warns you that it doesn't come from a store and asks for permission to install it. It's a trial version: only install it if you know who sent you the link.",
     segundo: '2. Join the club',
