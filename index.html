@@ -64,8 +64,8 @@ h2 { font: 800 26px/1.1 Titular, system-ui, sans-serif; letter-spacing: -.02em }
 <script>
 // El código va detrás de la almohadilla: el navegador no se lo envía a quien aloja la página.
 const codigo = (/^#([0-9a-f]{20})$/i.exec(location.hash) || [])[1];
-// Ponerlo en true al subir running.apk a una versión de este repositorio.
-const descarga = false;
+// Hay un running.apk en la última versión de este repositorio. En false, la página dice «Muy pronto».
+const descarga = true;
 for (const id of ['bajar', 'aviso']) document.getElementById(id).hidden = !descarga;
 document.getElementById('pronto').hidden = descarga;
 const android = /android/i.test(navigator.userAgent);
