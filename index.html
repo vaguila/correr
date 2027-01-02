@@ -177,8 +177,9 @@ footer img { border-radius: 16px }
   <div class="caja">
     <img src="logo.png" alt="Kowave" width="64" height="64">
     <a class="boton" data-tienda data-en="Get it on Google Play" style="color:#06333A" hidden>Descargar en Google Play</a>
-    <a href="privacidad/" data-href="privacidad/en/" data-en="Privacy">Privacidad</a>
-    <a href="borrar/" data-href="borrar/en/" data-en="Delete your account">Borrar tu cuenta</a>
+    <!-- Se enseñan cuando estén publicadas las dos páginas: quitar hidden. -->
+    <a hidden href="privacidad/" data-href="privacidad/en/" data-en="Privacy">Privacidad</a>
+    <a hidden href="borrar/" data-href="borrar/en/" data-en="Delete your account">Borrar tu cuenta</a>
   </div>
 </footer>
 <script>
@@ -195,7 +196,7 @@ if (codigo) {
   pon('titulo').dataset.en = 'A club is waiting for you';
   pon('club').hidden = false;
   pon('iphone').hidden = /android/i.test(navigator.userAgent);
-  pon('abrir').href = 'intent://unirse/' + codigo.toLowerCase() + '#Intent;scheme=runninghandicap;package=com.kowave.app;end';
+  pon('abrir').href = 'intent://unirse/' + codigo.toLowerCase() + '#Intent;scheme=runninghandicap;end';
 }
 // La página está en español; a quien tenga el móvil en otro idioma, en inglés, como la app.
 if (!/^(es|ca|gl|eu)\b/i.test(navigator.language)) {
